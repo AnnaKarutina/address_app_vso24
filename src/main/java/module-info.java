@@ -1,6 +1,8 @@
 module ch.makery.address {
     requires javafx.controls;
     requires javafx.fxml;
+    // piltide kasutamiseks
+    requires javafx.graphics;
 
     // Anna FXML-le peegeldusligipääs kontrolleritele
     opens ch.makery.address.view to javafx.fxml;
