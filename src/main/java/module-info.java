@@ -3,12 +3,17 @@ module ch.makery.address {
     requires javafx.fxml;
     // piltide kasutamiseks
     requires javafx.graphics;
+    requires java.prefs;
+
+    // JAXB
+    requires jakarta.xml.bind;
 
     // Anna FXML-le peegeldusligipääs kontrolleritele
     opens ch.makery.address.view to javafx.fxml;
 
-    // Kui sul on JavaFX Properties mudelis (TableView jms), ava ka mudel javafx.base’ile
-    opens ch.makery.address.model to javafx.base;
+    // Ava JAXB-le *ja* Glassfishi implementatsioonile (core + runtime)
+    opens ch.makery.address.model to jakarta.xml.bind, org.glassfish.jaxb.core, org.glassfish.jaxb.runtime;
+    opens ch.makery.address.util  to jakarta.xml.bind, org.glassfish.jaxb.core, org.glassfish.jaxb.runtime;
 
     exports ch.makery.address;
 }
